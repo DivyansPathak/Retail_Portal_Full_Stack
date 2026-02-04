@@ -1,6 +1,18 @@
-from pydantic import BaseModel, Field
-from typing import List, Optional
+from pydantic import BaseModel
+from typing import Optional
 
+class UserRegister(BaseModel):
+    username: str
+    email: str
+    password: str
+    role: str = "customer"
+
+class UserLogin(BaseModel):
+    email: str
+    password: str
+class Category(BaseModel):
+    name: str
+    image_url: str
 class Product(BaseModel):
     name: str
     description: str
@@ -10,9 +22,10 @@ class Product(BaseModel):
     image_url: str
     rating: float = 4.5
 
-    
-class User(BaseModel):
-    username: str
-    email: str
-    password: str
-    role: str = "customer"
+class ProductUpdate(BaseModel):
+    name: Optional[str] = None
+    description: Optional[str] = None
+    price: Optional[float] = None
+    category: Optional[str] = None
+    stock: Optional[int] = None
+    image_url: Optional[str] = None
